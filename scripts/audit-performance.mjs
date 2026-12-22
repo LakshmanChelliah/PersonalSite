@@ -6,7 +6,6 @@ const chrome = await launch({ chromeFlags: ["--headless", "--no-sandbox"] });
 try {
   for (const [name, route] of [
     ["home", "/"],
-    ["resume", "/resume"],
   ]) {
     const result = await lighthouse(
       `${process.env.PORTFOLIO_BASE_URL || "http://127.0.0.1:3000"}${route}`,

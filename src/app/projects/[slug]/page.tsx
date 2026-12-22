@@ -40,7 +40,7 @@ export default async function CaseStudy({
   return (
     <main id="main" className="case-page">
       <div className="case-back">
-        <Link href="/#work">← All selected work</Link>
+        <a href="/#programs">← All selected work</a>
         <span className="mono">A build story / {project.number}</span>
       </div>
       <ProjectIntro project={project} detail>
