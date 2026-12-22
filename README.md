@@ -1,6 +1,6 @@
 # Lakshman Chelliah
 
-An interactive résumé and portfolio built with Next.js, TypeScript, Anime.js, Radix Primitives, and Tailwind CSS. Project chapters feature live-product captures and explanatory browser interactions. No backend or LLM key is required.
+A portfolio in two parts: the LC/OS homepage, a standalone page in `public/os` served at `/`, and project build stories built with Next.js, TypeScript, Radix Primitives, and Tailwind CSS. Project chapters feature live-product captures and explanatory browser interactions. No backend or LLM key is required.
 
 ## Development
 
@@ -10,9 +10,8 @@ Requires Node.js 20.9 or newer. Run `npm ci`, then `npm run dev`. Open the Local
 - `npm start`: serve the production build.
 - `npm run typecheck`: TypeScript validation.
 - `npm run test:e2e`: browser, accessibility, responsive, and interaction tests. Uses installed Google Chrome; install Chrome if unavailable.
-- `npm run pdf`: export the shared résumé page to `public/Lakshman-Chelliah-Resume.pdf` while the site is running.
 
-Edit the résumé and project stories in `src/data/content.ts`. The website and PDF use this single source of content. Re-export the PDF after changing résumé data or print styles. Use Print Preview to check the intentional two-page layout.
+Edit the homepage in `public/os/index.html` and the project stories in `src/data/content.ts`. `/resume` redirects to `public/Lakshman-Chelliah-Resume.pdf`; replace that file to update the résumé.
 
 ## Product media
 
