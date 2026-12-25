@@ -1,19 +1,42 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-test("homepage serves the LC/OS page and its content", async ({ page }) => {
+test("homepage answers questions from the real server", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(
-    "Lakshman Chelliah",
+    "I put AI agents to work, then I check their work.",
   );
-  await expect(page.locator("#roles li")).toHaveCount(6);
-  await expect(page.locator(".prog")).toHaveCount(9);
-  await page.locator(".prog", { hasText: "FileTriage" }).click();
-  await expect(
-    page.locator("#dlg").getByRole("link", { name: /Build story/ }),
-  ).toHaveAttribute("href", "/projects/filetriage");
+  const answer = page.getByRole("region", { name: "Answer" });
+  await expect(page.locator(".ask-status")).toHaveText(/6 records in \d+ ms/);
+  await page.getByRole("button", { name: "Do you know COBOL?" }).click();
+  await expect(answer).toContainText("Nothing on record");
+  await page.getByRole("button", { name: "How does Conqr work?" }).click();
+  await expect(answer).toContainText("rules engine");
+  await page.getByLabel("Look up a skill").fill("Playwright");
+  await page.getByRole("button", { name: "Look up", exact: true }).click();
+  await expect(answer).toContainText("Angular v13 to v18");
+  await page.route("**/mcp", (route) => route.abort());
+  await page.getByRole("button", { name: "What have you automated?" }).click();
+  await expect(answer).toContainText("didn’t answer");
   expect(errors).toEqual([]);
+});
+test("connection details and checks are on the page", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".connect pre")).toContainText("/mcp");
+  await page.getByRole("tab", { name: "Cursor" }).click();
+  await expect(page.locator(".connect pre:visible")).toContainText("mcpServers");
+  await page.getByText("Says when it doesn't know").click();
+  await expect(page.getByText('"COBOL" returns nothing on record')).toBeVisible();
+});
+test("the car turns with the arrow keys", async ({ page }) => {
+  await page.goto("/");
+  const car = page.locator(".car pre");
+  await car.scrollIntoViewIfNeeded();
+  await expect(car).toContainText("@");
+  const before = await car.textContent();
+  await car.press("ArrowRight");
+  await expect.poll(() => car.textContent()).not.toBe(before);
 });
 test("old résumé route leads to the current PDF", async ({ page }) => {
   const response = await page.request.get("/resume");
@@ -114,8 +137,8 @@ test("mobile has no overflow and navigation works", async ({ page }) => {
     .getByRole("dialog")
     .getByRole("link", { name: "Selected work" })
     .click();
-  await expect(page).toHaveURL(/#programs$/);
-  await expect(page.locator("#programs")).toBeInViewport();
+  await expect(page).toHaveURL(/#products$/);
+  await expect(page.locator("#products")).toBeInViewport();
   await page.screenshot({ path: "tmp/mobile.png", fullPage: true });
 });
 test("reduced motion and no JS preserve identity", async ({
@@ -128,7 +151,9 @@ test("reduced motion and no JS preserve identity", async ({
   const page = await context.newPage();
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page.locator("#boot")).toBeHidden({ timeout: 8000 });
+  await expect(page.getByRole("region", { name: "Answer" })).toContainText(
+    "guardrails",
+  );
   await context.close();
 });
 test("accessibility on home and case study", async ({ page }) => {
@@ -153,8 +178,8 @@ test("desktop screenshot and assets resolve", async ({ page }) => {
   await page.screenshot({ path: "tmp/desktop.png", fullPage: true });
   for (const asset of [
     "/media/essta.webp",
-    "/os/hairline.js",
-    "/os/media/conqr.webm",
+    "/media/essta-crop.webm",
+    "/media/conqr-tabletop.webm",
     "/media/beyweb-physics.webp",
     "/media/storm-pegasus.glb",
     "/fonts/inter.woff2",

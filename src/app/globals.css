@@ -1,13 +1,15 @@
 @import "tailwindcss";
 :root {
-  --pearl: oklch(0.975 0.006 250);
-  --pearl-deep: oklch(0.946 0.01 250);
-  --ink: oklch(0.26 0.025 265);
+  --font-display: var(--font-sans);
+  --font-display-italic: var(--font-sans);
+  --pearl: #e8eef6;
+  --pearl-deep: #dce5f1;
+  --ink: #15256e;
   --muted: oklch(0.4 0.022 265);
   --line: oklch(0.875 0.012 255);
-  --signal: oklch(0.46 0.155 32);
-  --signal-deep: oklch(0.4 0.145 30);
-  --signal-on-dark: oklch(0.8 0.11 42);
+  --signal: #2c46b8;
+  --signal-deep: #15256e;
+  --signal-on-dark: #ffc629;
   --blue: var(--signal);
 }
 * {
@@ -159,7 +161,7 @@ svg {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: color-mix(in oklch, var(--pearl) 92%, transparent);
+  background: color-mix(in srgb, var(--pearl) 92%, transparent);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--line);
   gap: 40px;

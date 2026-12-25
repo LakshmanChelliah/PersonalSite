@@ -1,34 +1,14 @@
 import type { Metadata } from "next";
-import {
-  JetBrains_Mono,
-  Schibsted_Grotesk,
-  Source_Serif_4,
-} from "next/font/google";
-import { Navigation } from "@/components/navigation";
+import { Hubot_Sans, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const sans = Schibsted_Grotesk({
+const sans = Hubot_Sans({
   subsets: ["latin"],
   display: "swap",
+  axes: ["wdth"],
   variable: "--font-sans",
   fallback: ["Segoe UI", "Helvetica Neue", "Arial"],
-});
-
-const display = Source_Serif_4({
-  subsets: ["latin"],
-  display: "swap",
-  axes: ["opsz"],
-  variable: "--font-display",
-  fallback: ["Iowan Old Style", "Palatino", "Georgia"],
-});
-
-const displayItalic = Source_Serif_4({
-  subsets: ["latin"],
-  display: "swap",
-  style: "italic",
-  axes: ["opsz"],
-  variable: "--font-display-italic",
-  fallback: ["Iowan Old Style", "Palatino", "Georgia"],
 });
 
 const mono = JetBrains_Mono({
@@ -38,14 +18,21 @@ const mono = JetBrains_Mono({
   fallback: ["Consolas", "ui-monospace", "monospace"],
 });
 
+const terminal = localFont({
+  src: "../fonts/departure-mono.woff2",
+  display: "swap",
+  variable: "--font-terminal",
+  fallback: ["Consolas", "ui-monospace", "monospace"],
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://lakshmanchelliah.ca"),
   title: {
-    default: "Lakshman Chelliah — Software, systems & things that move",
+    default: "Lakshman Chelliah, software engineer: AI agents and automation",
     template: "%s · Lakshman Chelliah",
   },
   description:
-    "Software Engineering Developer at General Dynamics Mission Systems–Canada. Explore web products, multiplayer games, AI workflows, and embedded systems.",
+    "Software engineer in Ottawa working on agentic development and automation.",
   icons: { icon: "/icon.svg" },
   openGraph: {
     type: "website",
@@ -61,21 +48,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${display.variable} ${displayItalic.variable} ${mono.variable}`}
+      className={`${sans.variable} ${mono.variable} ${terminal.variable}`}
     >
       <body>
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <Navigation />
         {children}
-        <footer className="footer">
-          <a href="/">
-            LC<span>© {new Date().getFullYear()}</span>
-          </a>
-          <span>Built with curiosity. Verified with care.</span>
-          <a href="#main">Back to top ↑</a>
-        </footer>
       </body>
     </html>
   );

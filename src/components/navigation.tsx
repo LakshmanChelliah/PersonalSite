@@ -7,8 +7,8 @@ export function Navigation() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const links = [
-    { href: "/#trace", label: "Experience" },
-    { href: "/#programs", label: "Selected work" },
+    { href: "/#experience", label: "Experience" },
+    { href: "/#products", label: "Selected work" },
     { href: "/Lakshman-Chelliah-Resume.pdf", label: "Résumé" },
   ];
   return (
