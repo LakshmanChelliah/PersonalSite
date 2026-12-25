@@ -1,22 +1,47 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-test("identity and every employment term are visible without an intro", async ({
-  page,
-}) => {
+test("homepage answers questions from the real server", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "LakshmanChelliah.",
+  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(
+    "I put AI agents to work, then I check their work.",
   );
-  await expect(
-    page.getByText("Software Engineering Developer", { exact: true }).first(),
-  ).toBeVisible();
-  await expect(page.locator(".timeline-row")).toHaveCount(7);
-  await page.getByRole("link", { name: /View résumé/ }).click();
-  await expect(page).toHaveURL(/\/resume/);
-  await expect(page.locator(".resume-job")).toHaveCount(7);
-  await expect(
-    page.getByText("Carleton University", { exact: true }),
-  ).toBeVisible();
+  const answer = page.getByRole("region", { name: "Answer" });
+  await expect(page.locator(".ask-status")).toHaveText(/6 records in \d+ ms/);
+  await page.getByRole("button", { name: "Do you know COBOL?" }).click();
+  await expect(answer).toContainText("Nothing on record");
+  await page.getByRole("button", { name: "How does Conqr work?" }).click();
+  await expect(answer).toContainText("rules engine");
+  await page.getByLabel("Look up a skill").fill("Playwright");
+  await page.getByRole("button", { name: "Look up", exact: true }).click();
+  await expect(answer).toContainText("Angular v13 to v18");
+  await page.route("**/mcp", (route) => route.abort());
+  await page.getByRole("button", { name: "What have you automated?" }).click();
+  await expect(answer).toContainText("didn’t answer");
+  expect(errors).toEqual([]);
+});
+test("connection details and checks are on the page", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".connect pre")).toContainText("/mcp");
+  await page.getByRole("tab", { name: "Cursor" }).click();
+  await expect(page.locator(".connect pre:visible")).toContainText("mcpServers");
+  await page.getByText("Says when it doesn't know").click();
+  await expect(page.getByText('"COBOL" returns nothing on record')).toBeVisible();
+});
+test("the car turns with the arrow keys", async ({ page }) => {
+  await page.goto("/");
+  const car = page.locator(".car pre");
+  await car.scrollIntoViewIfNeeded();
+  await expect(car).toContainText("@");
+  const before = await car.textContent();
+  await car.press("ArrowRight");
+  await expect.poll(() => car.textContent()).not.toBe(before);
+});
+test("old résumé route leads to the current PDF", async ({ page }) => {
+  const response = await page.request.get("/resume");
+  expect(response.status()).toBe(200);
+  expect(response.headers()["content-type"]).toContain("application/pdf");
 });
 test("all case studies have meaningful direct routes", async ({ page }) => {
   for (const slug of [
@@ -105,14 +130,18 @@ test("mobile has no overflow and navigation works", async ({ page }) => {
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
+  await page.goto("/projects/conqr");
   await page.getByRole("button", { name: "Open navigation" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
-  await page.getByRole("dialog").getByRole("link", { name: "Résumé" }).click();
-  await expect(page).toHaveURL(/resume/);
-  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page
+    .getByRole("dialog")
+    .getByRole("link", { name: "Selected work" })
+    .click();
+  await expect(page).toHaveURL(/#products$/);
+  await expect(page.locator("#products")).toBeInViewport();
   await page.screenshot({ path: "tmp/mobile.png", fullPage: true });
 });
-test("reduced motion and no JS preserve résumé content", async ({
+test("reduced motion and no JS preserve identity", async ({
   browser,
 }) => {
   const context = await browser.newContext({
@@ -122,12 +151,13 @@ test("reduced motion and no JS preserve résumé content", async ({
   const page = await context.newPage();
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await page.goto("/resume");
-  await expect(page.locator(".resume-job")).toHaveCount(7);
+  await expect(page.getByRole("region", { name: "Answer" })).toContainText(
+    "guardrails",
+  );
   await context.close();
 });
-test("accessibility on home, résumé and case study", async ({ page }) => {
-  for (const route of ["/", "/resume", "/projects/conqr", "/projects/gdravolleyball"]) {
+test("accessibility on home and case study", async ({ page }) => {
+  for (const route of ["/", "/projects/conqr", "/projects/gdravolleyball"]) {
     await page.goto(route);
     const result = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
@@ -148,6 +178,8 @@ test("desktop screenshot and assets resolve", async ({ page }) => {
   await page.screenshot({ path: "tmp/desktop.png", fullPage: true });
   for (const asset of [
     "/media/essta.webp",
+    "/media/essta-crop.webm",
+    "/media/conqr-tabletop.webm",
     "/media/beyweb-physics.webp",
     "/media/storm-pegasus.glb",
     "/fonts/inter.woff2",

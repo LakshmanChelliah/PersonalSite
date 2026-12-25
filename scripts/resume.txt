@@ -1,0 +1,56 @@
+                                                Lakshman Chelliah
+                                 Software Engineer | Governed AI Workflows for Engineering Teams
+             Ottawa, ON | lakshman.chelliah@gmail.com | linkedin.com/in/lakshmanchelliah | github.com/LakshmanChelliah
+
+Summary
+Engineer who brings AI coding agents into real defence engineering work with the controls intact: reusable agent context, runbooks and
+guardrails, accountable human review, and traceable, validated builds. Grounded in embedded C/C++, test automation and CI/CD across
+GDMS, RCMP, Ciena, BlackBerry and Telepin.
+
+Experience
+Software Engineer                                                                                                        May 2026 – Present
+General Dynamics Mission Systems–Canada                                                                                         Ottawa, ON
+   Use approved enterprise AI agents across code analysis, debugging, implementation, review, test and CI/CD
+   Build reusable agent context, prompts, runbooks and guardrails so AI-assisted work is repeatable across repos
+   Keep human review and traceability: AI-assisted changes pass code review, reproducible builds and bench validation
+   Develop C/C++ for embedded Linux FPGA/SoC platforms: video-over-IP (H.264, MPEG-TS) and Built-In Tests
+   Debug hardware in the loop (VLANs, SNMP, raw Ethernet, packet captures); ship firmware via validated GitLab CI builds
+Intercept System Developer / Web Developer (Co-op x2)                                                      May – Aug 2024, May – Aug 2025
+Royal Canadian Mounted Police – Technical Operations                                                                           Ottawa, ON
+   Led the Angular v13 to v18 migration of a mission-critical law-enforcement app, with Playwright suites to hold feature parity
+   Helped build purging of sensitive records to meet legal data-handling rules; stabilized flaky GitLab CI pipelines
+Machine Learning Developer (Co-op)                                                                                      Jan 2024 – Apr 2024
+BlackBerry                                                                                                                      Ottawa, ON
+   Evaluated and proposed lightweight LLMs (HuggingFace) to turn system logs into plain-language executive summaries
+   Built a Python pipeline turning Salesforce data into model-ready datasets; automated Microsoft 365/Azure license audits
+Embedded / Photonics Software Developer (Co-op x2)                                                          May – Aug 2023, Sept – Dec 2024
+Ciena                                                                                                                            Ottawa, ON
+   Hardened 6500 RLS firmware (C/C++, VxWorks) by fixing Coverity-flagged overflows and leaks; added PRAM fault logging
+   Built a Python suite measuring boot times across modules, and a log-trace analyzer that alerted engineers to anomalies
+Automation Software Engineer (Co-op)                                                                                   Jan 2022 – Sept 2022
+Telepin Software                                                                                                                Ottawa, ON
+   Translated business rules into automated regression suites (Java, JMeter, REST), replacing manual QA on payment flows
+
+Projects
+AI-Augmented Firmware Reverse Engineering | Python, Headless Ghidra, Cursor                                              Mar 2026 – Present
+   Reverse-engineered PowerPC ECU firmware with an AI-assisted headless Ghidra pipeline; cut function-discovery time 60%
+IoT Trust Engine with LLM Risk Briefs | Python, Neural Nets, SHAP, LLMs                                                Sept 2025 – Apr 2026
+   Capstone: neural-net detector for IoT ON-OFF attacks, with an LLM layer explaining SHAP attributions in plain language
+QNX RTOS Autonomous RC Vehicle | C, QNX 8, Raspberry Pi 4 | GitHub                                                                     2026
+   Multi-process QNX system (IPC, priority scheduling) for adaptive cruise control and emergency braking
+Conqr | Next.js, PartyKit, TypeScript | conqr.net | GitHub                                                                             2026
+   Real-time multiplayer strategy game: authoritative server, three tiers of AI bot opponents, Vitest-tested engine
+BeyWeb | JavaScript | beyweb.net                                                                                                       2026
+   Browser arena battle game with CPU opponents on mobile and desktop, plus local 2-player on PC
+Northline Software | TypeScript, Next.js, Vercel                                                                              2026 – Present
+   Web and AI automation studio (in progress); shipped first client site with AI coding agents
+
+Technical Skills
+AI/LLM: AI coding agents (Claude Code, Codex, Cursor), agent context and guardrails, HuggingFace, SHAP
+Languages: Python, C/C++, TypeScript, JavaScript, Java, SQL, Bash
+Systems & Tools: Embedded Linux, QNX, VxWorks, H.264/MPEG-TS, Wireshark, Ghidra, Docker, GitLab CI, Angular
+
+Education
+Carleton University                                                                                                             Ottawa, ON
+B.Eng. Software Engineering (Co-op)                                                                                     Sept 2021 – Apr 2026
+

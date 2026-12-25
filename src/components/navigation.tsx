@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowUpRight, Menu, X } from "lucide-react";
@@ -9,28 +8,28 @@ export function Navigation() {
   const [open, setOpen] = useState(false);
   const links = [
     { href: "/#experience", label: "Experience" },
-    { href: "/#work", label: "Selected work" },
-    { href: "/resume", label: "Résumé" },
+    { href: "/#products", label: "Selected work" },
+    { href: "/Lakshman-Chelliah-Resume.pdf", label: "Résumé" },
   ];
   return (
     <header className="navigation">
-      <Link className="wordmark" href="/" aria-label="Lakshman Chelliah home">
+      <a className="wordmark" href="/" aria-label="Lakshman Chelliah home">
         lc<span>.</span>
-      </Link>
+      </a>
       <nav aria-label="Main navigation" className="desktop-nav">
         {links.map((l) => (
-          <Link
+          <a
             key={l.href}
             href={l.href}
             aria-current={pathname === l.href ? "page" : undefined}
           >
             {l.label}
-          </Link>
+          </a>
         ))}
       </nav>
-      <Link className="nav-contact" href="/#contact">
+      <a className="nav-contact" href="/#contact">
         Let’s connect <ArrowUpRight size={15} />
-      </Link>
+      </a>
       <Dialog.Root open={open} onOpenChange={setOpen}>
         <Dialog.Trigger className="menu-toggle" aria-label="Open navigation">
           <Menu size={22} />
@@ -43,15 +42,15 @@ export function Navigation() {
               Résumé, work, and ways to get in touch.
             </Dialog.Description>
             {links.map((l) => (
-              <Link onClick={() => setOpen(false)} key={l.href} href={l.href}>
+              <a onClick={() => setOpen(false)} key={l.href} href={l.href}>
                 {l.label}
                 <ArrowUpRight />
-              </Link>
+              </a>
             ))}
-            <Link href="/#contact" onClick={() => setOpen(false)}>
+            <a href="/#contact" onClick={() => setOpen(false)}>
               Contact
               <ArrowUpRight />
-            </Link>
+            </a>
             <Dialog.Close
               className="icon-button menu-close"
               aria-label="Close navigation"

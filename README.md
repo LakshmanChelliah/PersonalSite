@@ -1,6 +1,15 @@
 # Lakshman Chelliah
 
-An interactive résumé and portfolio built with Next.js, TypeScript, Anime.js, Radix Primitives, and Tailwind CSS. Project chapters feature live-product captures and explanatory browser interactions. No backend or LLM key is required.
+A portfolio built with Next.js, TypeScript, Radix Primitives, and Tailwind CSS. The homepage includes a read-only MCP server at `/mcp`, so an AI agent can query the same evidence record the page shows. No LLM key is required.
+
+## Agent server
+
+- `src/mcp/record.ts`: the evidence record. Every claim names its source, and `find_evidence` matches only on the listed tags.
+- `src/mcp/server.ts`: the server, with four read-only tools, input limits, and an explicit "nothing on record" answer.
+- `scripts/check-agent-server.ts`: checks run through a real MCP client. `npm run build` runs them first and stops if one fails. The homepage shows the results from `src/data/agent-checks.json`.
+- `npm run check:agent -- https://host/mcp`: the same checks against a deployed server.
+
+After changing the résumé PDF, refresh `scripts/resume.txt` with `pdftotext -layout`.
 
 ## Development
 
@@ -10,9 +19,8 @@ Requires Node.js 20.9 or newer. Run `npm ci`, then `npm run dev`. Open the Local
 - `npm start`: serve the production build.
 - `npm run typecheck`: TypeScript validation.
 - `npm run test:e2e`: browser, accessibility, responsive, and interaction tests. Uses installed Google Chrome; install Chrome if unavailable.
-- `npm run pdf`: export the shared résumé page to `public/Lakshman-Chelliah-Resume.pdf` while the site is running.
 
-Edit the résumé and project stories in `src/data/content.ts`. The website and PDF use this single source of content. Re-export the PDF after changing résumé data or print styles. Use Print Preview to check the intentional two-page layout.
+Edit the homepage in `src/app/page.tsx` and the project stories in `src/data/content.ts`. `/resume` redirects to `public/Lakshman-Chelliah-Resume.pdf`; replace that file to update the résumé.
 
 ## Product media
 

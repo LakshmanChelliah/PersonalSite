@@ -1,256 +1,280 @@
 import type { Metadata } from "next";
-import {
-  ArrowDown,
-  ArrowDownRight,
-  ArrowUpRight,
-  Download,
-  MapPin,
-} from "lucide-react";
-import { MotionShell } from "@/components/motion-shell";
-import { ExperienceTimeline } from "@/components/experience";
-import { ProjectIntro } from "@/components/project-shell";
-import {
-  EsstaDemo,
-  ConqrDemo,
-  BeyDemo,
-  VolleyballDemo,
-  QnxDemo,
-  FileTriageDemo,
-} from "@/components/demos";
-import { ProcessLab } from "@/components/process-lab";
-import { education, person, projects, skills } from "@/data/content";
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+import { Ask } from "@/components/home/ask";
+import { Car } from "@/components/home/car";
+import { Clip } from "@/components/home/clip";
+import { Connect } from "@/components/home/connect";
+import checks from "@/data/agent-checks.json";
+import { person } from "@/data/content";
+import { findEvidence } from "@/mcp/server";
+import "./home.css";
+
+export const metadata: Metadata = {
+  title: { absolute: "Lakshman Chelliah, software engineer: AI agents and automation" },
+  description:
+    "Software engineer in Ottawa working on agentic development and automation. Ask the site a question, or connect your own agent to it.",
+  alternates: { canonical: "/" },
+};
+
+const resume = "/Lakshman-Chelliah-Resume.pdf";
+const host = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "personalsite-tan-rho.vercel.app";
+
+const agentWork = [
+  {
+    title: "Agents on a defence engineering team",
+    where: "General Dynamics Mission Systems–Canada, since May 2026",
+    body: "I build the reusable context, prompts, runbooks and guardrails that make AI-assisted work repeatable across repos. Approved agents help with analysis, debugging, implementation, review, test and CI/CD.",
+    more: "AI-assisted changes pass code review, reproducible builds and bench validation.",
+  },
+  {
+    title: "Reverse engineering with an agent in the loop",
+    where: "Personal project, since March 2026",
+    body: "A headless Ghidra pipeline in Python, with AI assistance, that maps PowerPC engine-controller firmware. It cut the time to find functions by 60%.",
+    more: "I used the findings to write a patch with assembly-level hooks.",
+  },
+  {
+    title: "LLM summaries people can act on",
+    where: "BlackBerry, 2024, and my Carleton capstone, 2025 to 2026",
+    body: "At BlackBerry I evaluated lightweight language models that turn system logs into summaries for executives. My capstone team’s detector for IoT attacks uses an LLM to explain its scores in plain language.",
+    more: "Each explanation is built from SHAP attributions, which show what drove the score.",
+  },
+];
+
+const roles = [
+  {
+    when: "2026 to now",
+    company: "General Dynamics Mission Systems–Canada",
+    role: "Software Engineer",
+    body: "Agent context, runbooks and guardrails, plus C/C++ for embedded Linux: video over IP and built-in tests.",
+  },
+  {
+    when: "2024 and 2025",
+    company: "RCMP Technical Operations",
+    role: "Intercept System and Web Developer, two co-op terms",
+    body: "Led an Angular 13 to 18 migration, with Playwright suites holding feature parity. Helped automate the purging of sensitive records and stabilized flaky GitLab pipelines.",
+  },
+  {
+    when: "2023 and 2024",
+    company: "Ciena",
+    role: "Embedded and Photonics Software Developer, two co-op terms",
+    body: "Wrote a Python suite that measures boot times and a log analyzer that alerts engineers to anomalies. Fixed overflows and leaks in C/C++ firmware.",
+  },
+  {
+    when: "2024",
+    company: "BlackBerry",
+    role: "Machine Learning Developer, co-op",
+    body: "Automated Microsoft 365 and Azure license audits, and built a Python pipeline from Salesforce data to model-ready datasets.",
+  },
+  {
+    when: "2022",
+    company: "Telepin Software",
+    role: "Automation Software Engineer, co-op",
+    body: "Turned business rules into automated regression suites that replaced manual QA on payment flows.",
+  },
+];
+
+const alsoBuilt = [
+  { name: "GD RA Volleyball", href: "/projects/gdravolleyball", body: "A league board that updates itself when a score goes in." },
+  { name: "QNX RC car", href: "/projects/qnx", body: "Emergency braking and a watchdog on a real-time system. Team project." },
+  { name: "FileTriage", href: "/projects/filetriage", body: "A desktop media cleaner where every delete can be undone." },
+];
+
 export default function Home() {
   return (
-    <MotionShell>
+    <div className="home">
+      <header className="home-nav">
+        <a href="/" className="home-name">
+          Lakshman Chelliah
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="#work">Agent work</a>
+          <a href="#products">Products</a>
+          <a href="#experience">Experience</a>
+          <a href={resume}>Résumé</a>
+        </nav>
+      </header>
+
       <main id="main">
-        <section className="hero section-pad">
-          <div className="hero-kicker">
-            <span className="eyebrow">
-              <span className="blue-dot" /> Software, systems & things that move
-            </span>
-            <span className="mono">
-              <MapPin size={12} /> Ottawa, Canada
-            </span>
-          </div>
-          <div className="hero-main">
-            <div className="hero-name">
-              <h1>
-                <span className="hero-line">
-                  <span className="hero-word">Lakshman</span>
-                </span>
-                <span className="hero-line">
-                  <span className="hero-word">
-                    Chelliah<span className="name-dot">.</span>
-                  </span>
-                </span>
-              </h1>
-            </div>
-            <div className="hero-art" aria-hidden="true">
-              <svg viewBox="0 0 400 400" className="orbit-drawing">
-                <defs>
-                  <linearGradient id="orbit-gradient">
-                    <stop stopColor="var(--ink)" />
-                    <stop offset="1" stopColor="var(--signal)" />
-                  </linearGradient>
-                </defs>
-                {[-55, -25, 5, 35, 65].map((r) => (
-                  <ellipse
-                    key={r}
-                    cx="200"
-                    cy="200"
-                    rx="161"
-                    ry="60"
-                    transform={`rotate(${r} 200 200)`}
-                    fill="none"
-                    stroke="url(#orbit-gradient)"
-                    strokeWidth="1.25"
-                  />
-                ))}
-                <circle
-                  cx="200"
-                  cy="200"
-                  r="116"
-                  fill="none"
-                  stroke="var(--ink)"
-                  strokeWidth=".6"
-                />
-                <circle cx="200" cy="200" r="6" fill="var(--signal)" />
-                <circle cx="339" cy="121" r="8" fill="var(--signal)" />
-              </svg>
-              <span className="orbit-label label-a">HARDWARE ↗</span>
-              <span className="orbit-label label-b">SOFTWARE ↙</span>
-              <span className="orbit-note">
-                ALWAYS
-                <br />
-                EXPLORING.
-              </span>
-            </div>
-          </div>
-          <div className="hero-bottom">
-            <div className="current-role">
-              <span className="eyebrow">Currently</span>
-              <strong>Software Engineering Developer</strong>
-              <span>
-                Smart Displays · General Dynamics Mission Systems–Canada
-              </span>
-            </div>
-            <div className="hero-intro">
-              <p>
-                Embedded systems background.
-                <br />
-                Building across <em>web, games, and AI.</em>
-              </p>
-              <div className="hero-actions">
-                <a className="button" href="#work">
-                  Explore work
-                  <ArrowDownRight size={17} />
-                </a>
-                <a className="button button-outline" href="/resume">
-                  View résumé
-                  <ArrowUpRight size={17} />
-                </a>
-                <a className="contact-inline" href="#contact">
-                  Contact
-                </a>
-              </div>
-            </div>
-          </div>
-          <div className="hero-footer">
-            <span className="mono">RESEARCH. ADAPT. BUILD. VERIFY.</span>
-            <a href="#experience" className="scroll-hint">
-              Keep exploring
-              <ArrowDown size={14} />
-            </a>
-          </div>
-        </section>
-        <ExperienceTimeline />
-        <div id="work" className="work-intro section-pad">
-          <span className="eyebrow">02 / Selected work</span>
-          <h2>
-            Learning by
-            <br />
-            <span>making it real.</span>
-          </h2>
-          <div className="work-intro-bottom">
+        <section className="hero">
+          <h1>
+            <span>I put AI agents to work,</span> <span>then I check their work.</span>
+          </h1>
+          <div className="hero-intro">
             <p>
-              New technologies. Real constraints. Working products.
-              <br />
-              Four chapters in learning beyond the familiar.
+              I’m a software engineer in Ottawa working on agentic development
+              and automation. I build the context, runbooks and guardrails that
+              let coding agents handle real engineering.
             </p>
-            <span className="mono">SCROLL TO ENTER THE SHOWCASE ↓</span>
-          </div>
-        </div>
-        <ProjectIntro project={projects[0]}>
-          <EsstaDemo />
-        </ProjectIntro>
-        <ProjectIntro project={projects[1]}>
-          <ConqrDemo />
-        </ProjectIntro>
-        <ProjectIntro project={projects[2]}>
-          <BeyDemo />
-          <p className="fan-note">
-            Independent fan project. Beyblade and related marks belong to their
-            respective owners. No affiliation or endorsement.
-          </p>
-        </ProjectIntro>
-        <ProjectIntro project={projects[3]}>
-          <VolleyballDemo />
-        </ProjectIntro>
-        <section className="supporting section-pad">
-          <div className="section-top">
-            <span className="eyebrow">03 / More ways to solve a problem</span>
-            <span className="mono">Hardware to desktop.</span>
-          </div>
-          <div className="support-grid">
-            <article className="support-card qnx-card">
-              <span className="eyebrow">
-                05 / Embedded · University team project
-              </span>
-              <h2>QNX RC Vehicle</h2>
-              <p>
-                Message passing. Physical inputs. A stop condition that takes
-                priority.
-              </p>
-              <QnxDemo />
-              <a className="text-link" href="/projects/qnx">
-                Explore the system
-                <ArrowUpRight size={15} />
+            <p>
+              This site runs a small server that AI agents can query. Ask it
+              something.
+            </p>
+            <div className="actions">
+              <a className="btn" href={`mailto:${person.email}`}>
+                Email me
               </a>
-            </article>
-            <article className="support-card triage-card">
-              <span className="eyebrow">06 / Desktop · Toolmaking</span>
-              <h2>FileTriage</h2>
-              <p>
-                A little more control over a lot of files. Review, keep,
-                recycle, undo.
-              </p>
-              <FileTriageDemo />
-              <a className="text-link" href="/projects/filetriage">
-                Explore the workflow
-                <ArrowUpRight size={15} />
+              <a className="btn btn-quiet" href={resume}>
+                Read my résumé
               </a>
-            </article>
-          </div>
-        </section>
-        <ProcessLab />
-        <section className="education section-pad" id="education">
-          <div className="section-top">
-            <span className="eyebrow">05 / Foundation & toolkit</span>
-            <span className="mono">Always a student.</span>
-          </div>
-          <div className="education-block">
-            <div>
-              <h2>
-                {education.school}
-                <span>Software Engineering</span>
-              </h2>
-              <p>Bachelor of Engineering · Co-op</p>
             </div>
-            <span className="mono">{education.period}</span>
           </div>
-          <div className="skills-grid">
-            {skills.map((group) => (
-              <div key={group.name}>
-                <h3>{group.name}</h3>
-                <p>{group.skills.join(" · ")}</p>
-              </div>
+          <Ask initial={{ found: true, results: findEvidence("ai agents") }} />
+        </section>
+
+        <section className="work" id="work">
+          <h2>Where I’ve used agents and LLMs</h2>
+          <ul>
+            {agentWork.map((w) => (
+              <li key={w.title}>
+                <div>
+                  <h3>{w.title}</h3>
+                  <p className="where">{w.where}</p>
+                </div>
+                <div>
+                  <p>{w.body}</p>
+                  <p>{w.more}</p>
+                </div>
+              </li>
             ))}
+          </ul>
+        </section>
+
+        <section className="proof" id="proof">
+          <div className="proof-connect">
+            <h2>Send your own agent</h2>
+            <p>
+              The answers above come from an MCP server built into this site.
+              Connect Claude, Cursor or anything else that speaks MCP, and ask
+              about my work from there. It’s read-only and needs no key.
+            </p>
+            <Connect url={`https://${host}/mcp`} />
+          </div>
+          <div className="proof-checks">
+            <h2>{checks.passed} checks before every build</h2>
+            <p>
+              A test client connects to the server and tries to catch it out. If
+              one check fails, the site doesn’t ship.
+            </p>
+            <div className="check-groups">
+              {checks.groups.map((g) => (
+                <details key={g.name}>
+                  <summary>
+                    <span>{g.name}</span>
+                    <span className="count">{g.checks.length} passed</span>
+                  </summary>
+                  <ul>
+                    {g.checks.map((c) => (
+                      <li key={c}>{c}</li>
+                    ))}
+                  </ul>
+                </details>
+              ))}
+            </div>
+            <a href="https://github.com/LakshmanChelliah/PersonalSite">
+              Read the source on GitHub
+            </a>
           </div>
         </section>
-        <section className="contact section-pad" id="contact">
-          <div className="section-top">
-            <span className="eyebrow">06 / What’s next?</span>
-            <span className="mono">A conversation is a good start.</span>
-          </div>
-          <h2>
-            Have a problem
-            <br />
-            worth <em>solving?</em>
-            <ArrowUpRight className="contact-arrow" />
-          </h2>
-          <div className="contact-bottom">
-            <a href={`mailto:${person.email}`} className="email-link">
-              {person.email}
-              <ArrowUpRight size={21} />
-            </a>
+
+        <section className="products" id="products">
+          <h2>Live, and yours to try</h2>
+          <article className="product product-wide">
+            <Clip
+              src="/media/conqr-tabletop.webm"
+              poster="/media/conqr-tabletop.webp"
+              label="Conqr gameplay on a tabletop world map"
+            />
             <div>
-              <a href={person.linkedin} target="_blank" rel="noreferrer">
-                LinkedIn
-                <ArrowUpRight size={15} />
-              </a>
-              <a href="/resume">
-                Résumé
-                <ArrowUpRight size={15} />
-              </a>
-              <a href="/Lakshman-Chelliah-Resume.pdf" download>
-                Download PDF
-                <Download size={15} />
-              </a>
+              <h3>Conqr</h3>
+              <p>
+                A world-conquest game for friends, or against three levels of
+                bots. The server decides every dice roll and move, so a player’s
+                browser can’t cheat.
+              </p>
+              <p className="links">
+                <a href="https://conqr.net">Play Conqr</a>
+                <a href="/projects/conqr">How it’s built</a>
+              </p>
             </div>
+          </article>
+          <div className="product-pair">
+            <article className="product">
+              <Clip
+                src="/media/beyweb-physics-crop.webm"
+                poster="/media/beyweb-physics-crop.webp"
+                label="BeyWeb arena battle"
+              />
+              <h3>BeyWeb</h3>
+              <p>
+                3D arena battles in the browser. Your controls respond at once
+                while the server keeps the real score. An independent fan
+                project.
+              </p>
+              <p className="links">
+                <a href="https://beyweb.net">Play BeyWeb</a>
+                <a href="/projects/beyweb">How it’s built</a>
+              </p>
+            </article>
+            <article className="product">
+              <Clip src="/media/essta-crop.webm" poster="/media/essta-crop.webp" label="ESSTA website tour" />
+              <h3>ESSTA</h3>
+              <p>
+                A home on the web for Edmonton’s senior Sri Lankan Tamil
+                community, with a heritage globe and membership applications.
+              </p>
+              <p className="links">
+                <a href="https://essta.ca">Visit ESSTA</a>
+                <a href="/projects/essta">How it’s built</a>
+              </p>
+            </article>
           </div>
+          <ul className="also">
+            {alsoBuilt.map((p) => (
+              <li key={p.name}>
+                <a href={p.href}>{p.name}</a>
+                <p>{p.body}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="career" id="experience">
+          <h2>Automating things since 2022</h2>
+          <ol>
+            {roles.map((r) => (
+              <li key={r.company}>
+                <p className="when">{r.when}</p>
+                <div>
+                  <h3>{r.company}</h3>
+                  <p className="where">{r.role}</p>
+                </div>
+                <p>{r.body}</p>
+              </li>
+            ))}
+            <li>
+              <p className="when">2021 to 2026</p>
+              <div>
+                <h3>Carleton University</h3>
+                <p className="where">B.Eng. Software Engineering, co-op</p>
+              </div>
+            </li>
+          </ol>
         </section>
       </main>
-    </MotionShell>
+
+      <footer className="reach" id="contact">
+        <div>
+          <h2>Got work an agent should be doing?</h2>
+          <a className="email" href={`mailto:${person.email}`}>
+            {person.email}
+          </a>
+          <p className="links">
+            <a href={person.linkedin}>LinkedIn</a>
+            <a href="https://github.com/LakshmanChelliah">GitHub</a>
+            <a href={resume}>Résumé</a>
+          </p>
+        </div>
+        <Car />
+      </footer>
+    </div>
   );
 }
