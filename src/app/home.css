@@ -212,10 +212,6 @@
   overflow-y: auto;
   padding-bottom: 32px;
   scrollbar-color: #5468bd transparent;
-  transition: opacity 0.15s;
-}
-.ask-output[aria-busy="true"] {
-  opacity: 0.45;
 }
 .ask-output li {
   line-height: 1.5;
